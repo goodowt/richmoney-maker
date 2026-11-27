@@ -5,6 +5,7 @@ import {
   formatManLabel,
   salaryAmountPath,
 } from "@/lib/calculators/salary-amounts";
+import { MONTHLY_SALARY_TABLE_PATH } from "@/lib/calculators/monthly-salary-amounts";
 import { formatWon } from "@/lib/format";
 import { TrustSection } from "@/components/calculators/trust-section";
 
@@ -212,6 +213,12 @@ export function SalaryInfoSections() {
           className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-foreground/75 underline decoration-primary/40 underline-offset-4 hover:text-primary"
         >
           100만원 단위 전체 연봉 실수령액 표 보기 →
+        </Link>
+        <Link
+          href={MONTHLY_SALARY_TABLE_PATH}
+          className="mt-2 flex items-center gap-1 text-sm font-medium text-foreground/75 underline decoration-primary/40 underline-offset-4 hover:text-primary"
+        >
+          세전 월급으로 찾기: 월급 실수령액 표 보기 →
         </Link>
       </section>
 

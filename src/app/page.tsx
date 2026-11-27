@@ -6,6 +6,11 @@ import {
   formatManLabel,
   salaryAmountPath,
 } from "@/lib/calculators/salary-amounts";
+import {
+  MONTHLY_SALARY_TABLE_PATH,
+  POPULAR_MONTHLY_SALARY_AMOUNTS_MAN,
+  monthlySalaryAmountPath,
+} from "@/lib/calculators/monthly-salary-amounts";
 
 // 예전 티스토리 주소(/?page=4 등)가 홈과 같은 내용으로 열려 중복 페이지로 잡히지 않도록 표준 주소를 지정합니다.
 export const metadata: Metadata = {
@@ -99,6 +104,32 @@ export default function Home() {
             className="rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground/70 transition-colors hover:border-primary hover:text-primary-hover"
           >
             전체 연봉 실수령액 표 →
+          </Link>
+        </div>
+      </section>
+
+      <section aria-labelledby="monthly-salary-amounts-heading" className="mt-10">
+        <h2 id="monthly-salary-amounts-heading" className="text-xl font-bold">
+          월급별 실수령액 바로 보기
+        </h2>
+        <p className="mt-2 text-sm text-muted">
+          세전 월급을 누르면 통장에 실제로 들어오는 세후 월급과 공제 내역을 확인할 수 있어요.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {POPULAR_MONTHLY_SALARY_AMOUNTS_MAN.map((man) => (
+            <Link
+              key={man}
+              href={monthlySalaryAmountPath(man)}
+              className="rounded-full bg-primary-soft/40 px-4 py-2 text-sm font-medium text-foreground/70 transition-colors hover:bg-primary-soft"
+            >
+              월급 {formatManLabel(man)}
+            </Link>
+          ))}
+          <Link
+            href={MONTHLY_SALARY_TABLE_PATH}
+            className="rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground/70 transition-colors hover:border-primary hover:text-primary-hover"
+          >
+            전체 월급 실수령액 표 →
           </Link>
         </div>
       </section>

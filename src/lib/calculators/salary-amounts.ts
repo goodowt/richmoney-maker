@@ -4,7 +4,7 @@ import { formatWon } from "../format";
 
 const MAN = 10_000;
 
-function range(from: number, to: number, step: number): number[] {
+export function range(from: number, to: number, step: number): number[] {
   const values: number[] = [];
   for (let value = from; value <= to; value += step) values.push(value);
   return values;

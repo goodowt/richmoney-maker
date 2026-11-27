@@ -1,6 +1,11 @@
 import type { MetadataRoute } from "next";
 import { tools, siteConfig } from "@/lib/tools";
 import { SALARY_AMOUNTS_MAN, salaryAmountPath } from "@/lib/calculators/salary-amounts";
+import {
+  MONTHLY_SALARY_AMOUNTS_MAN,
+  MONTHLY_SALARY_TABLE_PATH,
+  monthlySalaryAmountPath,
+} from "@/lib/calculators/monthly-salary-amounts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -35,5 +40,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return [...staticPages, ...calculatorPages, ...salaryAmountPages];
+  const monthlySalaryPages: MetadataRoute.Sitemap = [
+    {
+      url: `${siteConfig.url}${MONTHLY_SALARY_TABLE_PATH}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    ...MONTHLY_SALARY_AMOUNTS_MAN.map((man) => ({
+      url: `${siteConfig.url}${monthlySalaryAmountPath(man)}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ];
+
+  return [...staticPages, ...calculatorPages, ...salaryAmountPages, ...monthlySalaryPages];
 }

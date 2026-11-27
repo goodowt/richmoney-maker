@@ -9,18 +9,23 @@ import {
   neighborSalaryAmounts,
   salaryAmountPath,
 } from "@/lib/calculators/salary-amounts";
+import {
+  MONTHLY_SALARY_AMOUNTS_MAN,
+  MONTHLY_SALARY_TABLE_PATH,
+  monthlySalaryAmountPath,
+} from "@/lib/calculators/monthly-salary-amounts";
 import { formatWon } from "@/lib/format";
 
-const linkClass = "underline decoration-primary/40 underline-offset-4 hover:text-primary";
+export const linkClass = "underline decoration-primary/40 underline-offset-4 hover:text-primary";
 
-const FAMILY_SCENARIOS = [
+export const FAMILY_SCENARIOS = [
   { label: "1명 (본인만)", dependents: 1, childrenUnder20: 0 },
   { label: "2명", dependents: 2, childrenUnder20: 0 },
   { label: "3명 (8~20세 자녀 1명 포함)", dependents: 3, childrenUnder20: 1 },
   { label: "4명 (8~20세 자녀 2명 포함)", dependents: 4, childrenUnder20: 2 },
 ];
 
-function formatPercent(ratio: number): string {
+export function formatPercent(ratio: number): string {
   return `${(ratio * 100).toFixed(1)}%`;
 }
 
@@ -114,7 +119,7 @@ export function SalaryAmountSummary({ man }: { man: number }) {
   );
 }
 
-function ComparisonTable({
+export function ComparisonTable({
   headers,
   rows,
 }: {
@@ -147,12 +152,12 @@ function ComparisonTable({
   );
 }
 
-function formatDiff(diff: number): string {
+export function formatDiff(diff: number): string {
   if (Math.round(diff) === 0) return "기준";
   return `${diff > 0 ? "+" : "-"}${formatWon(Math.abs(diff))}`;
 }
 
-function monthlyTax(result: SalaryCalculatorResult): number {
+export function monthlyTax(result: SalaryCalculatorResult): number {
   return result.tax.monthlyIncomeTax + result.tax.monthlyLocalIncomeTax;
 }
 
@@ -216,6 +221,10 @@ export function SalaryAmountDetailSections({ man }: { man: number }) {
 
   const next = higher[0];
   const nextResult = next ? calculateStandardSalary(next) : null;
+
+  // 연봉 3,600만원 → 월급 300만원처럼 같은 금액의 월급별 페이지가 있으면 그쪽으로 연결합니다.
+  const monthlyMan = man / 12;
+  const matchingMonthlyMan = MONTHLY_SALARY_AMOUNTS_MAN.includes(monthlyMan) ? monthlyMan : null;
 
   return (
     <div className="mt-10 space-y-10">
@@ -310,6 +319,14 @@ export function SalaryAmountDetailSections({ man }: { man: number }) {
             className="rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground/70 transition-colors hover:border-primary hover:text-primary-hover"
           >
             전체 연봉 실수령액 표 →
+          </Link>
+          <Link
+            href={matchingMonthlyMan === null ? MONTHLY_SALARY_TABLE_PATH : monthlySalaryAmountPath(matchingMonthlyMan)}
+            className="rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground/70 transition-colors hover:border-primary hover:text-primary-hover"
+          >
+            {matchingMonthlyMan === null
+              ? "월급 실수령액 표 →"
+              : `월급 ${formatManLabel(matchingMonthlyMan)} 기준으로 보기 →`}
           </Link>
         </div>
       </section>
