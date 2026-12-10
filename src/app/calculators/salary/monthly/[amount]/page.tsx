@@ -20,6 +20,7 @@ import {
   parseMonthlySalaryAmount,
 } from "@/lib/calculators/monthly-salary-amounts";
 import { formatApproxMan, formatManLabel } from "@/lib/calculators/salary-amounts";
+import { MINIMUM_WAGE_2026 } from "@/lib/calculators/rates";
 import { formatWon } from "@/lib/format";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/tools";
@@ -39,9 +40,10 @@ export async function generateMetadata({
   if (man === null) return {};
 
   const result = calculateStandardMonthlySalary(man);
+  const hourlyWage = result.monthlyGrossSalary / MINIMUM_WAGE_2026.standardMonthlyHours;
   return buildStaticPageMetadata(
-    `월급 ${man}만원 실수령액, 세후 ${formatApproxMan(result.monthlyNetSalary)} (2026년)`,
-    `2026년 기준 세전 월급 ${formatManLabel(man)}의 세후 실수령액은 ${formatWon(result.monthlyNetSalary)}입니다. 4대보험·소득세 공제 내역, 연봉 환산(${formatManLabel(annualManFromMonthly(man))}), 부양가족 수별 실수령액과 시급까지 한 번에 확인하세요.`,
+    `월급 ${man} 실수령액 세후 ${formatApproxMan(result.monthlyNetSalary)} (2026년) · 연봉 환산·시급`,
+    `세전 월급 ${formatManLabel(man)}의 세후 실수령액은 ${formatWon(result.monthlyNetSalary)}이에요(2026년 간이세액표, 식대 비과세 20만원 반영). 연봉으로는 ${formatManLabel(annualManFromMonthly(man))}, 시급으로는 약 ${formatWon(hourlyWage)}. 4대보험·소득세 공제표와 부양가족 수별 실수령액을 한 번에 확인하세요.`,
     monthlySalaryAmountPath(man)
   );
 }

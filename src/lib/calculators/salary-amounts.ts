@@ -58,6 +58,11 @@ export function formatManKeyword(man: number): string {
   return `${eok}억 ${rest}만원`;
 }
 
+/** 사람들이 실제로 검색하는 표기(검색 결과 제목용): 3200 → "3200", 10000 → "1억", 12000 → "1억 2000만원" */
+export function formatSearchKeyword(man: number): string {
+  return man < 10_000 ? String(man) : formatManKeyword(man);
+}
+
 /** 원 단위 금액을 "약 293만원"처럼 만원 단위로 줄여 표기합니다. */
 export function formatApproxMan(won: number): string {
   return `${Math.round(won / MAN).toLocaleString("ko-KR")}만원`;
