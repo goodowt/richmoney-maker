@@ -4,6 +4,7 @@ export type Tool = {
     | "severance"
     | "insurance"
     | "minimum-wage"
+    | "hourly-wage"
     | "weekly-holiday-pay"
     | "annual-leave"
     | "freelance-tax"
@@ -50,6 +51,14 @@ export const tools: Tool[] = [
     emoji: "⏱️",
   },
   {
+    slug: "hourly-wage",
+    title: "시급 계산기 (2026) · 알바 월급·주휴수당·야간수당 계산",
+    shortTitle: "시급 계산기",
+    description:
+      "시급과 근무시간만 넣으면 주휴수당 포함 주급·월급·연봉을 계산하고, 야간·연장·휴일수당과 3.3%·4대보험을 뗀 실수령액까지 한 번에 알려 드려요.",
+    emoji: "⏰",
+  },
+  {
     slug: "weekly-holiday-pay",
     title: "주휴수당 계산기",
     shortTitle: "주휴수당 계산기",
@@ -59,10 +68,10 @@ export const tools: Tool[] = [
   },
   {
     slug: "annual-leave",
-    title: "연차수당 계산기",
-    shortTitle: "연차수당 계산기",
+    title: "연차 계산기 · 연차수당 계산 (발생 연차일수 자동 계산)",
+    shortTitle: "연차 계산기",
     description:
-      "입사일과 월급, 사용한 연차일수를 입력하면 발생 연차일수와 미사용 연차수당을 계산합니다.",
+      "입사일만 넣으면 근로기준법 기준으로 생긴 연차가 며칠인지 자동 계산하고, 월급과 사용한 연차를 넣으면 남은 연차와 미사용 연차수당까지 알려 드려요.",
     emoji: "🌴",
   },
   {

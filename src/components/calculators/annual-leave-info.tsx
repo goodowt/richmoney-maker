@@ -40,7 +40,7 @@ export function AnnualLeaveInfoSections() {
 
       <section aria-labelledby="condition-heading">
         <h2 id="condition-heading" className="text-xl font-bold">
-          연차는 얼마나 생기나요?
+          연차 계산 방법 — 연차는 며칠 생기나요?
         </h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground/75">
           <li>

@@ -142,6 +142,12 @@ export function MinimumWageCalculatorForm() {
         >
           이 월급으로 4대보험·세금 뗀 실수령액까지 계산해보기 →
         </Link>
+        <Link
+          href="/calculators/hourly-wage"
+          className="mt-2 flex items-center gap-1 text-sm font-medium text-foreground/75 underline decoration-primary/40 underline-offset-4 hover:text-primary"
+        >
+          야간·연장·휴일수당까지 넣어 알바 월급 계산하기 →
+        </Link>
       </div>
     </div>
   );
