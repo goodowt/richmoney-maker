@@ -13,6 +13,8 @@ import {
 } from "@/lib/calculators/monthly-salary-amounts";
 import { formatManLabel } from "@/lib/calculators/salary-amounts";
 import { formatWon } from "@/lib/format";
+import { SalaryRankCard, SalaryRankSection } from "./salary-rank";
+import { SalaryRaiseSection } from "./salary-raise-calculator";
 import {
   ComparisonTable,
   FAMILY_SCENARIOS,
@@ -68,6 +70,12 @@ export function MonthlySalarySummary({ man }: { man: number }) {
           </p>
         </div>
       </div>
+
+      <SalaryRankCard
+        annualTaxableSalary={result.monthlyTaxableSalary * 12}
+        subject={`월급 ${label}`}
+        compact
+      />
 
       <section aria-labelledby="breakdown-heading">
         <h2 id="breakdown-heading" className="text-xl font-bold">
@@ -179,6 +187,12 @@ export function MonthlySalaryDetailSections({ man }: { man: number }) {
 
   return (
     <div className="mt-10 space-y-10">
+      <SalaryRankSection
+        subject={`월급 ${label}`}
+        annualTaxableSalary={base.monthlyTaxableSalary * 12}
+        monthlyNonTaxable={base.input.monthlyNonTaxable}
+      />
+
       <section aria-labelledby="annual-heading">
         <h2 id="annual-heading" className="text-xl font-bold">
           월급 {label}은 연봉으로 얼마일까요?
@@ -295,6 +309,11 @@ export function MonthlySalaryDetailSections({ man }: { man: number }) {
           </Link>
         </div>
       </section>
+
+      <SalaryRaiseSection
+        initialAnnualSalaryMan={annualMan}
+        heading={`월급 ${label}에서 연봉이 오르면 얼마나 늘까요?`}
+      />
 
       <section aria-labelledby="severance-heading">
         <h2 id="severance-heading" className="text-xl font-bold">

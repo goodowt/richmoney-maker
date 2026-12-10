@@ -21,6 +21,7 @@ import {
 } from "@/lib/calculators/monthly-salary-amounts";
 import { formatApproxMan, formatManLabel } from "@/lib/calculators/salary-amounts";
 import { MINIMUM_WAGE_2026 } from "@/lib/calculators/rates";
+import { estimateTopPercent, formatTopPercent } from "@/lib/calculators/salary-percentile";
 import { formatWon } from "@/lib/format";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/tools";
@@ -41,9 +42,13 @@ export async function generateMetadata({
 
   const result = calculateStandardMonthlySalary(man);
   const hourlyWage = result.monthlyGrossSalary / MINIMUM_WAGE_2026.standardMonthlyHours;
+  const topPercent = estimateTopPercent(result.monthlyTaxableSalary * 12);
+  const head = `월급 ${man} 실수령액 세후 ${formatApproxMan(result.monthlyNetSalary)}`;
   return buildStaticPageMetadata(
-    `월급 ${man} 실수령액 세후 ${formatApproxMan(result.monthlyNetSalary)} (2026년) · 연봉 환산·시급`,
-    `세전 월급 ${formatManLabel(man)}의 세후 실수령액은 ${formatWon(result.monthlyNetSalary)}이에요(2026년 간이세액표, 식대 비과세 20만원 반영). 연봉으로는 ${formatManLabel(annualManFromMonthly(man))}, 시급으로는 약 ${formatWon(hourlyWage)}. 4대보험·소득세 공제표와 부양가족 수별 실수령액을 한 번에 확인하세요.`,
+    topPercent <= 50
+      ? `${head} · ${formatTopPercent(topPercent)} (2026년)`
+      : `${head} (2026년) · 연봉 환산·시급`,
+    `세전 월급 ${formatManLabel(man)}의 세후 실수령액은 ${formatWon(result.monthlyNetSalary)}(2026년 간이세액표, 식대 비과세 20만원 반영), 국세청 통계로 근로자 중 ${formatTopPercent(topPercent)} 수준이에요. 연봉 ${formatManLabel(annualManFromMonthly(man))}, 시급 약 ${formatWon(hourlyWage)}, 공제표와 연봉 인상 계산까지 한 번에 확인하세요.`,
     monthlySalaryAmountPath(man)
   );
 }

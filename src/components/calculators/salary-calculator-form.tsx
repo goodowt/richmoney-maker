@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { calculateSalary } from "@/lib/calculators/salary";
 import { formatWon } from "@/lib/format";
+import { SalaryRankCard } from "./salary-rank";
 
 const MAN = 10_000;
 
@@ -144,6 +145,16 @@ export function SalaryCalculatorForm({
             </p>
           </div>
         </div>
+
+        {annualSalaryMan > 0 && (
+          <div className="mb-4">
+            <SalaryRankCard
+              annualTaxableSalary={result.monthlyTaxableSalary * 12}
+              subject={`연봉 ${Math.max(annualSalaryMan, 0).toLocaleString("ko-KR")}만원`}
+              compact
+            />
+          </div>
+        )}
 
         <details className="group" open>
           <summary className="cursor-pointer select-none list-none rounded-lg bg-primary-soft/50 px-3 py-2 text-sm font-medium">

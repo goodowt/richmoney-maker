@@ -8,6 +8,7 @@ import {
 import { MONTHLY_SALARY_TABLE_PATH } from "@/lib/calculators/monthly-salary-amounts";
 import { formatWon } from "@/lib/format";
 import { TrustSection } from "@/components/calculators/trust-section";
+import { SalaryRaiseSection } from "@/components/calculators/salary-raise-calculator";
 
 const SAMPLE_ANNUAL_SALARIES_MAN = [
   2400, 2800, 3200, 3600, 4000, 4500, 5000, 5500, 6000, 7000, 8000, 10000,
@@ -57,6 +58,8 @@ export function SalaryInfoSections() {
 
   return (
     <div className="mt-10 space-y-10">
+      <SalaryRaiseSection initialAnnualSalaryMan={4000} heading="연봉이 오르면 월급은 얼마나 늘까요?" />
+
       <section aria-labelledby="howto-heading">
         <h2 id="howto-heading" className="text-xl font-bold">
           이 계산기 사용법

@@ -3,6 +3,7 @@ import type { FaqItem } from "./faq";
 import { MINIMUM_WAGE_2026 } from "./rates";
 import {
   SALARY_AMOUNTS_MAN,
+  buildRankFaq,
   calculateStandardSalary,
   formatManLabel,
   range,
@@ -97,5 +98,6 @@ export function buildMonthlySalaryFaq(man: number): FaqItem[] {
       question: `월급 ${label}에서 4대보험료는 각각 얼마인가요?`,
       answer: `국민연금 ${formatWon(result.insurance.nationalPension)}, 건강보험 ${formatWon(result.insurance.healthInsurance)}, 장기요양보험 ${formatWon(result.insurance.longTermCare)}, 고용보험 ${formatWon(result.insurance.employmentInsurance)}으로 합계 ${formatWon(result.insurance.total)}입니다. 회사도 이와 비슷한 금액을 따로 내고, 실제 보험료는 회사가 신고한 보수월액을 기준으로 매겨져 조금 다를 수 있습니다.`,
     },
+    buildRankFaq(`월급 ${label}`, result.monthlyTaxableSalary * 12),
   ];
 }

@@ -15,6 +15,8 @@ import {
   monthlySalaryAmountPath,
 } from "@/lib/calculators/monthly-salary-amounts";
 import { formatWon } from "@/lib/format";
+import { SalaryRankCard, SalaryRankSection } from "./salary-rank";
+import { SalaryRaiseSection } from "./salary-raise-calculator";
 
 export const linkClass = "underline decoration-primary/40 underline-offset-4 hover:text-primary";
 
@@ -73,6 +75,12 @@ export function SalaryAmountSummary({ man }: { man: number }) {
           </p>
         </div>
       </div>
+
+      <SalaryRankCard
+        annualTaxableSalary={result.monthlyTaxableSalary * 12}
+        subject={`연봉 ${label}`}
+        compact
+      />
 
       <section aria-labelledby="breakdown-heading">
         <h2 id="breakdown-heading" className="text-xl font-bold">
@@ -228,6 +236,12 @@ export function SalaryAmountDetailSections({ man }: { man: number }) {
 
   return (
     <div className="mt-10 space-y-10">
+      <SalaryRankSection
+        subject={`연봉 ${label}`}
+        annualTaxableSalary={base.monthlyTaxableSalary * 12}
+        monthlyNonTaxable={base.input.monthlyNonTaxable}
+      />
+
       <section aria-labelledby="family-heading">
         <h2 id="family-heading" className="text-xl font-bold">
           부양가족 수에 따라 달라지는 실수령액
@@ -330,6 +344,11 @@ export function SalaryAmountDetailSections({ man }: { man: number }) {
           </Link>
         </div>
       </section>
+
+      <SalaryRaiseSection
+        initialAnnualSalaryMan={man}
+        heading={`연봉 ${label}에서 오르면 월급은 얼마나 늘까요?`}
+      />
     </div>
   );
 }

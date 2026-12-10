@@ -1,6 +1,7 @@
 import { calculateSalary, type SalaryCalculatorInput, type SalaryCalculatorResult } from "./salary";
 import type { FaqItem } from "./faq";
 import { formatWon } from "../format";
+import { EARNED_INCOME_PERCENTILE_SOURCE, estimateTopPercent, formatTopPercent, rankOutOf100 } from "./salary-percentile";
 
 const MAN = 10_000;
 
@@ -113,5 +114,16 @@ export function buildSalaryAmountFaq(man: number): FaqItem[] {
       question: `부양가족이 있으면 연봉 ${label}의 실수령액이 달라지나요?`,
       answer: `네. 부양가족이 많을수록 소득세가 줄어 실수령액이 늘어납니다. 예를 들어 부양가족 3명(8~20세 자녀 1명 포함)이면 월 실수령액은 약 ${formatWon(withFamily.monthlyNetSalary)}으로, 본인 1명일 때보다 약 ${formatWon(withFamily.monthlyNetSalary - result.monthlyNetSalary)} 많습니다. 4대보험료는 부양가족 수와 상관없이 같습니다.`,
     },
+    buildRankFaq(`연봉 ${label}`, result.monthlyTaxableSalary * 12),
   ];
+}
+
+/** "○○은 상위 몇 %인가요?" FAQ — 연봉·월급 금액별 페이지가 함께 씁니다. */
+export function buildRankFaq(subject: string, annualTaxableSalary: number): FaqItem {
+  const topPercent = estimateTopPercent(annualTaxableSalary);
+  const workers = Math.round(EARNED_INCOME_PERCENTILE_SOURCE.totalWorkers / 10_000).toLocaleString("ko-KR");
+  return {
+    question: `${subject}은 근로자 중 상위 몇 %인가요?`,
+    answer: `국세청 ${EARNED_INCOME_PERCENTILE_SOURCE.incomeYear}년 귀속 근로소득 백분위 통계(근로자 약 ${workers}만 명)로 추정하면 ${formatTopPercent(topPercent)} 수준으로, 100명 중 ${rankOutOf100(topPercent)}번째쯤입니다. 비과세 식대를 뺀 1년 총급여 약 ${Math.round(annualTaxableSalary / 10_000).toLocaleString("ko-KR")}만원으로 비교했으며, 중간에 입·퇴사했거나 짧게 일한 사람도 통계에 포함돼 있어 전일제 직장인끼리만 비교하면 순위가 조금 낮아집니다.`,
+  };
 }
