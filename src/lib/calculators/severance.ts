@@ -41,6 +41,28 @@ function daysBetween(start: string, end: string) {
   return Math.round(diff / (1000 * 60 * 60 * 24));
 }
 
+/**
+ * 세법상 근속연수(소득세법 제48조제1항: 1년 미만의 기간은 1년으로 봄).
+ * 재직일수 ÷ 365로 구하면 윤년(2월 29일)이 낀 만 10년이 10.003년이 되어 11년으로
+ * 올림되는 문제가 있어, 달력 기준으로 "입사일로부터 만 몇 년"인지 센 뒤 남는 날이
+ * 있으면 1년을 더합니다(최소 1년).
+ */
+export function serviceYearsForTax(start: string, end: string) {
+  const [sy, sm, sd] = start.split("-").map(Number);
+  const [ey, em, ed] = end.split("-").map(Number);
+  if (![sy, sm, sd, ey, em, ed].every(Number.isFinite)) return 1;
+
+  let fullYears = ey - sy;
+  if (em < sm || (em === sm && ed < sd)) fullYears -= 1;
+  fullYears = Math.max(fullYears, 0);
+
+  const anniversary = new Date(Date.UTC(sy + fullYears, sm - 1, sd));
+  const endDate = new Date(Date.UTC(ey, em - 1, ed));
+  const hasRemainder = endDate.getTime() > anniversary.getTime();
+
+  return Math.max(fullYears + (hasRemainder ? 1 : 0), 1);
+}
+
 function serviceYearDeduction(years: number) {
   const bracket =
     SERVICE_YEAR_DEDUCTION_BRACKETS.find((b) => years <= b.upToYears) ??
@@ -67,20 +89,20 @@ function convertedSalaryDeduction(amount: number) {
 export function calculateSeverance(input: SeveranceCalculatorInput): SeveranceCalculatorResult {
   const serviceDays = Math.max(daysBetween(input.startDate, input.endDate), 0);
   const serviceYears = serviceDays / 365;
-  const serviceYearsForTax = Math.max(Math.ceil(serviceYears), 1);
+  const taxYears = serviceYearsForTax(input.startDate, input.endDate);
 
   const severancePay = input.averageDailyWage * 30 * serviceYears;
 
-  const yearDeduction = serviceYearDeduction(serviceYearsForTax);
+  const yearDeduction = serviceYearDeduction(taxYears);
   const convertedSalary = Math.max(
-    ((severancePay - yearDeduction) * 12) / serviceYearsForTax,
+    ((severancePay - yearDeduction) * 12) / taxYears,
     0
   );
   const salaryDeduction = convertedSalaryDeduction(convertedSalary);
   const taxBase = Math.max(convertedSalary - salaryDeduction, 0);
 
   const convertedCalculatedTax = progressiveTax(taxBase);
-  const calculatedTax = (convertedCalculatedTax * serviceYearsForTax) / 12;
+  const calculatedTax = (convertedCalculatedTax * taxYears) / 12;
   const localIncomeTax = calculatedTax * INCOME_TAX_CONSTANTS.localTaxRate;
   const totalTax = calculatedTax + localIncomeTax;
 
@@ -88,7 +110,7 @@ export function calculateSeverance(input: SeveranceCalculatorInput): SeveranceCa
     input,
     serviceDays,
     serviceYears,
-    serviceYearsForTax,
+    serviceYearsForTax: taxYears,
     severancePay,
     tax: {
       serviceYearDeduction: yearDeduction,
