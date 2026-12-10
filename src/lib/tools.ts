@@ -9,6 +9,7 @@ export type Tool = {
     | "annual-leave"
     | "freelance-tax"
     | "unemployment-benefit"
+    | "parental-leave"
     | "year-end-tax"
     | "acquisition-tax";
   title: string;
@@ -89,6 +90,14 @@ export const tools: Tool[] = [
     description:
       "평균임금·가입기간·연령을 입력하면 2026년 기준 구직급여(실업급여) 예상 수급액을 계산합니다.",
     emoji: "💼",
+  },
+  {
+    slug: "parental-leave",
+    title: "육아휴직 급여 계산기 (2026) · 6+6 부모육아휴직제 월별 수령액",
+    shortTitle: "육아휴직 급여 계산기",
+    description:
+      "월 통상임금과 휴직 기간을 넣으면 몇 개월째에 얼마를 받는지 한 달씩 계산하고, 6+6 부모육아휴직제로 부부가 함께 쓰면 얼마나 더 받는지까지 알려 드려요.",
+    emoji: "👶",
   },
   {
     slug: "year-end-tax",
